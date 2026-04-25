@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatOps Bot for DevOps</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="sidebar-column">
+        <section class="hero-panel">
+          <p class="eyebrow">DevOps Demo Project</p>
+          <h1>ChatOps Bot for DevOps</h1>
+          <p class="hero-copy">
+            Manage multiple Docker containers from a polished chat interface.
+            Deploy fresh nginx instances, inspect live containers, stream logs,
+            restart services, and clean up everything in one place.
+          </p>
+
+          <div class="command-grid">
+            <button class="command-chip" data-command="/status">/status</button>
+            <button class="command-chip" data-command="/deploy">/deploy</button>
+            <button class="command-chip" data-command="/list">/list</button>
+            <button class="command-chip" data-command="/logs">/logs</button>
+            <button class="command-chip" data-command="/restart">/restart</button>
+            <button class="command-chip" data-command="/cleanup">/cleanup</button>
+          </div>
+
+          <div class="legend">
+            <span><strong>Status</strong> Docker engine overview</span>
+            <span><strong>Deploy</strong> launch a new nginx container</span>
+            <span><strong>List</strong> inspect running ChatOps containers</span>
+            <span><strong>Cleanup</strong> stop and remove all ChatOps containers</span>
+          </div>
+        </section>
+
+        <section class="containers-panel">
+          <header class="containers-header">
+            <div>
+              <p class="chat-label">Live Inventory</p>
+              <h2>Containers Panel</h2>
+            </div>
+            <button id="refreshContainers" class="refresh-button" type="button">
+              Refresh
+            </button>
+          </header>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span>Total</span>
+              <strong id="summaryTotal">0</strong>
+            </article>
+            <article class="summary-card">
+              <span>Running</span>
+              <strong id="summaryRunning">0</strong>
+            </article>
+            <article class="summary-card">
+              <span>Stopped</span>
+              <strong id="summaryStopped">0</strong>
+            </article>
+          </div>
+
+          <div id="containersMeta" class="containers-meta">
+            Auto-refreshing every 5 seconds
+          </div>
+
+          <div id="containersList" class="container-list">
+            <article class="empty-state">
+              <p>No active containers.</p>
+              <span>Run /deploy to launch your first ChatOps container.</span>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="chat-label">Live Bot Console</p>
+            <h2>Operations Channel</h2>
+          </div>
+          <span class="status-pill">Docker Dashboard</span>
+        </header>
+
+        <div id="chatMessages" class="chat-messages">
+          <article class="message bot">
+            <div class="bubble">
+              <p>
+                Hello! Try commands like <code>/status</code>,
+                <code>/deploy</code>, <code>/list</code>, or
+                <code>/cleanup</code>.
+              </p>
+              <span class="timestamp" id="welcomeTime"></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="quick-actions">
+          <button class="quick-action" type="button" data-command="/deploy">
+            Deploy
+          </button>
+          <button class="quick-action" type="button" data-command="/list">
+            List
+          </button>
+          <button class="quick-action" type="button" data-command="/cleanup">
+            Cleanup
+          </button>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <label class="sr-only" for="messageInput">Enter command</label>
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Type a command like /status"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+
+        <div class="suggestions-bar">
+          <span>Suggestions:</span>
+          <button class="suggestion" data-command="/status">/status</button>
+          <button class="suggestion" data-command="/deploy">/deploy</button>
+          <button class="suggestion" data-command="/list">/list</button>
+          <button class="suggestion" data-command="/logs">/logs</button>
+          <button class="suggestion" data-command="/restart">/restart</button>
+          <button class="suggestion" data-command="/cleanup">/cleanup</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
